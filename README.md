@@ -225,9 +225,8 @@ npm run lint     # ESLint (optional)
 
 ## 17. GitHub Repository Information
 
-- Repository: `<ADD_GITHUB_REPO_URL>`
-- Branch: `<ADD_BRANCH>`
-- Issues/Project Board: `<ADD_LINKS>`
+- Repository: `https://github.com/wasayx/dsa-project`
+- Branch: `main`
 
 ## 18. Group Member Credits
 
