@@ -233,10 +233,8 @@ npm run lint     # ESLint (optional)
 
 | Name | Roll No | Responsibility | Viva DSA Module |
 |---|---|---|---|
-| `<Member 1>` | `<Roll>` | `<Responsibility>` | `<Module>` |
-| `<Member 2>` | `<Roll>` | `<Responsibility>` | `<Module>` |
-| `<Member 3>` | `<Roll>` | `<Responsibility>` | `<Module>` |
-| `<Member 4>` | `<Roll>` | `<Responsibility>` | `<Module>` |
+| `Hassan Abdul Wasay` | `i234107` | `Solo Project - Full Stack Application Development` | `Full App` |
+
 
 ## Viva Preparation Notes
 
