@@ -234,14 +234,3 @@ npm run lint     # ESLint (optional)
 |---|---|---|---|
 | `Hassan Abdul Wasay` | `i234107` | `Solo Project - Full Stack Application Development` | `Full App` |
 
-
-## Viva Preparation Notes
-
-- **Linked List:** Explain node pointers, traversal, insertion/deletion cases, and how product catalog syncs on CRUD.
-- **Stack:** Explain LIFO and undo flow: push on adjustment, pop on undo, Firestore transaction restores previous quantity.
-- **Queue:** Explain FIFO and order lifecycle; enqueue on create, dequeue/processing behavior.
-- **BST/AVL:** Explain ordering invariant, traversals, AVL balance factor, and all four rotations (LL, RR, LR, RL).
-- **Heaps:** Explain heap property, heapifyUp/heapifyDown, buildHeap, and low-stock/highest-priority use cases.
-- **Graph/Dijkstra:** Explain adjacency list, BFS/DFS traversal order, Dijkstra relaxation, and path reconstruction.
-- **Sorting/Searching:** Explain comparisons/swaps, best/avg/worst complexity, and benchmark methodology (independent dataset copies, `performance.now()`).
-- **Recursion:** Explain base case/recursive case using factorial and recursive search/traversals.
