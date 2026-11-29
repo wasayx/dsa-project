@@ -1,0 +1,14 @@
+import Modal from './Modal.jsx';
+import Button from './Button.jsx';
+
+export default function ConfirmDialog({ open, onClose, onConfirm, title = 'Confirm', message, confirmLabel = 'Confirm', tone = 'danger', loading = false }) {
+  return (
+    <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
+      <p className="text-sm text-slate-600">{message}</p>
+      <div className="mt-5 flex justify-end gap-2">
+        <Button variant="secondary" onClick={onClose} disabled={loading}>Cancel</Button>
+        <Button variant={tone} onClick={onConfirm} loading={loading}>{confirmLabel}</Button>
+      </div>
+    </Modal>
+  );
+}
