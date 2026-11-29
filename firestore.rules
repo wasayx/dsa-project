@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function hasRole(role) {
+      return signedIn() && userDoc().data.role == role;
+    }
+
+    function isAdmin() { return hasRole('ADMIN'); }
+    function isManager() { return hasRole('MANAGER'); }
+    function isStaff() { return hasRole('STAFF'); }
+    function isStaffOrAbove() { return isAdmin() || isManager() || isStaff(); }
+    function isManagerOrAbove() { return isAdmin() || isManager(); }
+
+    // Users: user can read own profile; admins can read/write. Users can create their own profile on signup with STAFF role only.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'STAFF';
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Products, categories, suppliers, warehouses, customers
+    match /products/{id} {
+      allow read: if isStaffOrAbove();
+      allow create, update, delete: if isManagerOrAbove();
+    }
+    match /categories/{id} {
+      allow read: if isStaffOrAbove();
+      allow create, update, delete: if isManagerOrAbove();
+    }
+    match /suppliers/{id} {
+      allow read: if isStaffOrAbove();
+      allow create, update, delete: if isManagerOrAbove();
+    }
+    match /warehouses/{id} {
+      allow read: if isStaffOrAbove();
+      allow create, update, delete: if isManagerOrAbove();
+    }
+    match /customers/{id} {
+      allow read: if isStaffOrAbove();
+      allow create, update, delete: if isManagerOrAbove();
+    }
+
+    // Orders: staff can read and create/process assigned operations; managers/admins full control.
+    match /orders/{id} {
+      allow read: if isStaffOrAbove();
+      allow create, update: if isStaffOrAbove();
+      allow delete: if isManagerOrAbove();
+    }
+
+    // Transactions: staff can create/read, managers/admins can manage.
+    match /transactions/{id} {
+      allow read: if isStaffOrAbove();
+      allow create: if isStaffOrAbove();
+      allow update, delete: if isManagerOrAbove();
+    }
+
+    // Notifications
+    match /notifications/{id} {
+      allow read, create, update: if isStaffOrAbove();
+      allow delete: if isManagerOrAbove();
+    }
+  }
+}
